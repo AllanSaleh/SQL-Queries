@@ -132,3 +132,70 @@ WHERE username LIKE '%\_d%' ESCAPE '\';
 
 SELECT * FROM users
 ORDER BY username DESC;
+
+
+---------------- Aggregate Functions -------------
+
+-- COUNT() return how many of somthing
+-- SUM() return the sum of numbers 
+-- AVG() Returns the average of numbers
+-- MIN() returns the smalled number
+-- MAX() Return the largest number
+
+-- GROUP BY: When you have an aggregate function in your select statement
+-- and another column, you need to tell SQL how you're grouping the data
+
+-- Count all users
+SELECT COUNT(*) FROM users;
+
+-- Return user_id and how many posts they made
+SELECT user_id, COUNT(*) FROM POSTS
+GROUP BY user_id;
+
+-- Return how many comments each user made
+SELECT user_id as id, COUNT(*) as total_comments FROM comments
+GROUP BY user_id
+ORDER BY COUNT(*) DESC
+LIMIT 10;
+
+
+--------------- STRING FUNCTIONS -----------------
+
+-- UPPER
+-- LOWER
+-- LENGTH
+
+SELECT UPPER(username) as upper_username FROM users;
+
+-- Find all username and their length
+
+SELECT username, LENGTH(username) as 'username length'
+FROM users;
+
+SELECT username, LENGTH(username) AS username_length FROM users ORDER BY username_length DESC, username;
+
+-- Find each user's individual average comment length
+SELECT user_id, ROUND(AVG(LENGTH(comment)), 2) AS avg_comment_length
+FROM comments
+GROUP BY user_id
+ORDER BY avg_comment_length DESC;
+
+
+---------------- HAVING CLAUSE ------------------
+
+-- Allows us to filter, using aggregates
+
+-- Find all posts with more than 2 reactions
+
+SELECT post_id, COUNT(*) as reaction_count
+FROM reactions
+GROUP BY post_id
+HAVING COUNT(*) > 2;
+
+
+-- Find users who have left 6 or more comments
+
+SELECT user_id, count(*) as comment_count
+FROM comments
+GROUP BY user_id
+HAVING count(*) >= 6;
